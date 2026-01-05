@@ -1,0 +1,50 @@
+// human readable assembly equivalent
+start: mov r6, 0
+ld r0, [r6]
+mov r6, 1
+ld r1, [r6]
+add r0, r0, r1
+mov r6, 2
+str [r6], r0
+mov r1, 1
+and r0, r0, r1
+cmp r0, r1
+mov r6, odd
+beq [r6]
+mov r6, 3
+str [r6], r0
+jmp start
+odd: nop
+mov r0, 256
+mov r6, 3
+str [r6], r0
+jmp start
+
+// byte-for-byte equivalent
+mov r4 r6
+ld r0 ram
+ld r6
+1
+ld r1 ram
+add r1
+ld r6
+2
+str r0
+ld r1
+1
+and r1
+cmp r1
+ld r6
+20
+jmp 101
+ld r6
+3
+str r0
+mov r4, r7
+nop
+ld r0
+256
+ld r6
+3
+str r0
+mov r4, r7
